@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Conference 2026</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#4f46e5,#9333ea);
+color:white;
+transition:0.3s ease;
+}
+
+section{
+display:none;
+padding:80px 5%;
+min-height:100vh;
+}
+
+.active{
+display:block;
+}
+
+h1,h2,h3{
+margin-bottom:15px;
+}
+
+button{
+cursor:pointer;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 5%;
+position:fixed;
+width:100%;
+top:0;
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.1);
+z-index:1000;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+/* ================= HERO ================= */
+.hero{
+text-align:center;
+margin-top:100px;
+}
+
+.btn{
+padding:10px 20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#4f46e5;
+margin:10px;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* ================= GRID ================= */
+.grid{
+display:grid;
+gap:20px;
+}
+
+.grid-3{
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* ================= FORM ================= */
+form input,form select,form textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+form button{
+background:white;
+color:#4f46e5;
+padding:10px;
+border-radius:20px;
+border:none;
+}
+
+/* ================= LOGIN ================= */
+.login-box{
+width:350px;
+margin:120px auto;
+padding:30px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+border-radius:15px;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard{
+display:flex;
+margin-top:80px;
+}
+
+.sidebar{
+width:220px;
+background:rgba(0,0,0,0.3);
+padding:20px;
+min-height:100vh;
+}
+
+.content{
+flex:1;
+padding:20px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+/* ================= TABLE ================= */
+table{
+width:100%;
+border-collapse:collapse;
+background:rgba(255,255,255,0.1);
+}
+
+th,td{
+padding:10px;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+/* ================= DARK MODE ================= */
+.dark{
+background:#111;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<h2>TechConf</h2>
+<ul>
+<li><a href="#" onclick="showPage('home')">Home</a></li>
+<li><a href="#" onclick="showPage('speakers')">Speakers</a></li>
+<li><a href="#" onclick="showPage('schedule')">Schedule</a></li>
+<li><a href="#" onclick="showPage('register')">Register</a></li>
+<li><a href="#" onclick="showPage('login')">Login</a></li>
+<li><button onclick="toggleDark()">🌙</button></li>
+</ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+<div class="hero">
+<h1>Future Tech Conference 2026</h1>
+<p>The Biggest Tech Event of the Year</p>
+<h2 id="countdown"></h2>
+<button class="btn" onclick="showPage('register')">Register Now</button>
+</div>
+
+<h2>Featured Speakers</h2>
+<div class="grid grid-3">
+<div class="card"><h3>Piyush Bagul</h3><p>AI Expert</p></div>
+<div class="card"><h3>Aditya Deore</h3><p>Cloud Engineer</p></div>
+<div class="card"><h3>Pranay Vyavhare</h3><p>Cyber Security</p></div>
+</div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers">
+<h2>All Speakers</h2>
+<div class="grid grid-3">
+<div class="card"><h3>Piyush Bagul</h3><p>AI Researcher</p></div>
+<div class="card"><h3>Aditya Deore</h3><p>Cloud Architect</p></div>
+<div class="card"><h3>Pranay Vyaavhare</h3><p>Security Expert</p></div>
+<div class="card"><h3>Pavan Patil</h3><p>Data Scientist</p></div>
+<div class="card"><h3>Sonu Ahire</h3><p>DevOps Engineer</p></div>
+<div class="card"><h3>Jayesh Patil</h3><p>Frontend Lead</p></div>
+</div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+<h2>Event Schedule</h2>
+
+<button class="btn" onclick="showDay('day1')">Day 1</button>
+<button class="btn" onclick="showDay('day2')">Day 2</button>
+
+<div id="day1" class="day">
+<table>
+<tr><th>Time</th><th>Session</th><th>Speaker</th></tr>
+<tr><td>10:00</td><td>AI Future</td><td>Piyush</td></tr>
+</table>
+</div>
+
+<div id="day2" class="day" style="display:none;">
+<table>
+<tr><th>Time</th><th>Session</th><th>Speaker</th></tr>
+<tr><td>11:00</td><td>Cloud Tech</td><td>Aditya</td></tr>
+</table>
+</div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+<h2>Register Now</h2>
+<form onsubmit="validateForm(event)">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" placeholder="Phone">
+<select>
+<option>Standard</option>
+<option>VIP</option>
+<option>Student</option>
+</select>
+<textarea placeholder="Message"></textarea>
+<button type="submit">Submit</button>
+</form>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<div class="login-box">
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<label><input type="checkbox"> Remember Me</label>
+<button class="btn" onclick="showPage('dashboard')">Login</button>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+<div class="dashboard">
+<div class="sidebar">
+<h3>Admin Panel</h3>
+<p>Dashboard</p>
+<p>Users</p>
+<p>Events</p>
+</div>
+
+<div class="content">
+<h2>Dashboard Overview</h2>
+<div class="stats">
+<div class="card">Total Users: 120</div>
+<div class="card">Events: 3</div>
+<div class="card">Speakers: 15</div>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+
+/* PAGE SWITCH */
+function showPage(page){
+document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+window.scrollTo(0,0);
+}
+
+/* COUNTDOWN */
+function countdown(){
+const eventDate=new Date("Dec 31, 2026 09:00:00").getTime();
+const now=new Date().getTime();
+const gap=eventDate-now;
+
+const d=Math.floor(gap/(1000*60*60*24));
+const h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((gap%(1000*60*60))/(1000*60));
+const s=Math.floor((gap%(1000*60))/1000);
+
+document.getElementById("countdown").innerText=
+d+"d "+h+"h "+m+"m "+s+"s";
+}
+setInterval(countdown,1000);
+
+/* FORM */
+function validateForm(e){
+e.preventDefault();
+alert("Registration Successful!");
+}
+
+/* DARK MODE */
+function toggleDark(){
+document.body.classList.toggle("dark");
+}
+
+/* SCHEDULE TABS */
+function showDay(day){
+document.querySelectorAll(".day").forEach(d=>d.style.display="none");
+document.getElementById(day).style.display="block";
+}
+
+</script>
+
+</body>
+</html>
